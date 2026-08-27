@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+
+/* Design tokens. Light is the bare :root; dark is applied by `.dark` on <html>,
+   which App sets from the OS preference plus an explicit toggle. Every colour
+   used in a component comes from a token, so both themes resolve as a set. */
+@theme {
+  --font-display: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
+
+  --color-ground: #f5f6f9;
+  --color-surface: #ffffff;
+  --color-raised: #eceff4;
+  --color-line: #d9dee7;
+  --color-hairline: #e7eaf1;
+  --color-ink: #14181f;
+  --color-ink2: #363f4e;
+  /* Darkened from #6a7587: this carries small text, and 4.9:1 was not enough. */
+  --color-muted: #56606f;
+
+  --color-accent: #3b4e9b;
+  --color-accent-soft: #e6eaf7;
+  --color-warn: #8e5d0e;
+  --color-warn-soft: #faefda;
+  --color-bad: #9c2f33;
+  --color-bad-soft: #fae5e5;
+  --color-good: #1d6047;
+  --color-good-soft: #e1efe8;
+}
+
+@layer base {
+  .dark {
+    --color-ground: #0f1218;
+    --color-surface: #171b23;
+    --color-raised: #1e232c;
+    --color-line: #2b323d;
+    --color-hairline: #232a34;
+    --color-ink: #e9edf4;
+    --color-ink2: #c2cad7;
+    --color-muted: #9aa4b4;
+
+    --color-accent: #94a5ee;
+    --color-accent-soft: #212940;
+    --color-warn: #d9a65a;
+    --color-warn-soft: #33291a;
+    --color-bad: #e58c8f;
+    --color-bad-soft: #351f1f;
+    --color-good: #6ec098;
+    --color-good-soft: #14291f;
+  }
+
+  /* Everything is sized in rem, so this one value scales the whole UI. The
+     A-/A+ control in the header writes it; 17px is the default because 16 read
+     as too small in the grid. */
+  html {
+    font-size: 17px;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior: none;
+  }
+
+  /* Plex Sans at small sizes wants a touch more weight than 400 to hold up
+     against a light background. */
+  textarea,
+  input,
+  select,
+  button {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+    border-radius: 6px;
+    border: 3px solid var(--color-ground);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted);
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-muted);
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The editable cell. A textarea rather than an input so long French strings
+   wrap and stay fully visible while being typed. */
+@utility cell-input {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  width: 100%;
+  resize: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 5px;
+  padding: 0.34rem 0.55rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  field-sizing: content;
+  min-height: 2.1rem;
+}
+
+/* The English column: plain text until you click it, and only when English
+   editing is switched on. Signals "editable" without looking like a form. */
+@utility cell-readonly {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--color-ink2);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 0.34rem 0.55rem;
+  margin: -0.34rem -0.55rem;
+  text-align: left;
+  width: 100%;
+  display: block;
+}
+
+@utility cell-clickable {
+  cursor: text;
+}
+
+@utility cell-clickable-hover {
+  border-color: var(--color-line);
+  background: var(--color-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

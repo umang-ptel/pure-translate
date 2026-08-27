@@ -1,0 +1,25 @@
+[project]
+name = "pure-translate"
+version = "0.1.0"
+description = "Local translation console for the xcore locale files: edit fr-CA in a grid, open a pull request."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "pydantic>=2.10",
+]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.27"]
+
+[project.scripts]
+pure-translate = "pure_translate.__main__:main"
+pure-translate-check = "pure_translate.check:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pure_translate"]
