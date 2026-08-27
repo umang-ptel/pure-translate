@@ -168,7 +168,7 @@ class Git:
         ]
         code, _, stderr = self._run_raw(cmd, check=False, timeout=timeout)
         return CommandRun(
-            command=" ".join(cmd[3:]),
+            command="git " + " ".join(cmd[3:]),
             ran=True,
             ok=code == 0,
             output=stderr.strip(),
@@ -279,11 +279,11 @@ class Git:
                 timeout=300,
             )
             report.commands.append(
-                CommandRun(f"worktree add --detach {wt.name} {base_sha[:10]}", True)
+                CommandRun(f"git worktree add --detach {wt.name} {base_sha[:10]}", True)
             )
 
             self.run("checkout", "--quiet", "-b", branch, cwd=wt, timeout=120)
-            report.commands.append(CommandRun(f"checkout -b {branch}", True))
+            report.commands.append(CommandRun(f"git checkout -b {branch}", True))
 
             for repo_path, text in files.items():
                 target = wt / repo_path
@@ -314,19 +314,19 @@ class Git:
             )
             report.commit_sha = self.run("rev-parse", "HEAD", cwd=wt).strip()
             report.commands.append(
-                CommandRun(f"commit --author '{author_name} <{author_email}>'", True)
+                CommandRun(f"git commit --author '{author_name} <{author_email}>'", True)
             )
 
             if not push:
                 report.commands.append(
-                    CommandRun(f"push -u {self.s.remote} {branch}", False)
+                    CommandRun(f"git push -u {self.s.remote} {branch}", False)
                 )
                 report.commands.append(CommandRun("gh pr create", False))
                 return report
 
             self.run("push", "--quiet", "-u", self.s.remote, branch, cwd=wt, timeout=300)
             report.pushed = True
-            report.commands.append(CommandRun(f"push -u {self.s.remote} {branch}", True))
+            report.commands.append(CommandRun(f"git push -u {self.s.remote} {branch}", True))
 
             report.pr_url = self._create_pr(
                 cwd=wt,

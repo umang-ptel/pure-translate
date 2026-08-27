@@ -54,19 +54,22 @@ class Usage:
 
     @property
     def area(self) -> str:
-        """A human label for where this lives, derived from the path."""
+        """A short label for where this lives. The full path is the tooltip.
+
+        Kept terse on purpose: this sits in a narrow grid column, and a prefix
+        like "component / " spends half the width saying nothing.
+        """
         p = self.path
         if p.startswith("ui/src/routes/"):
-            rest = p[len("ui/src/routes/") :]
-            rest = re.sub(r"\.(tsx|ts)$", "", rest)
-            rest = rest.replace("_bo/", "back office / ").replace("_fo/", "front office / ")
-            return rest
-        if p.startswith("ui/src/components/"):
-            return "component / " + p.split("/")[-1].removesuffix(".tsx")
+            rest = re.sub(r"\.(tsx|ts)$", "", p[len("ui/src/routes/") :])
+            return rest.replace("_bo/", "bo/").replace("_fo/", "fo/")
         if p.startswith("ui/src/"):
-            return p[len("ui/src/") :]
+            rest = p[len("ui/src/") :]
+            return re.sub(r"\.(tsx|ts)$", "", rest.split("/")[-1])
         if "/assets/js/" in p:
-            return "legacy / " + p.split("/assets/js/")[-1]
+            return p.split("/assets/js/")[-1]
+        if "/app/views/" in p:
+            return p.split("/app/views/")[-1].removesuffix(".scala.html")
         return p
 
     def as_dict(self) -> dict:

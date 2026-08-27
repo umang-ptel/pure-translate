@@ -127,7 +127,7 @@ export default function App() {
       {/* Header */}
       <header className="border-line bg-surface flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b px-4 py-2.5">
         <div>
-          <h1 className="font-display text-base leading-tight font-bold">Translation Console</h1>
+          <h1 className="font-display text-base leading-tight font-bold">Pure Translate</h1>
           <p className="text-muted font-mono text-[0.80rem]">{d.targetPath}</p>
         </div>
 

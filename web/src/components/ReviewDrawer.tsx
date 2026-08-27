@@ -295,7 +295,7 @@ export function ReviewDrawer({
                         {c.ran ? 'ran' : 'skipped'}
                       </Chip>
                       <span className={c.ran ? 'text-ink2' : 'text-muted line-through'}>
-                        git {c.command}
+                        {c.command}
                       </span>
                     </li>
                   ))}

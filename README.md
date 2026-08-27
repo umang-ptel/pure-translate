@@ -342,6 +342,23 @@ Tests:
 cd web && npm run typecheck
 ```
 
+Both Python suites need to know which repository to test against:
+
+```bash
+export PURE_TRANSLATE_REPO=/path/to/xcore     # or set it once with --repo
+```
+
+To actually look at the UI, with the server running:
+
+```bash
+python -m playwright install chromium         # one-off, ~115 MB
+python -m tests.screenshots --url http://127.0.0.1:8787 --theme dark
+```
+
+It drives the real grid — filter, search, edit, tidy, duplicate group, review
+drawer, dry run — writes PNGs to `data/screens/`, and reports any console
+errors. Not a pass/fail test; a way to see the thing.
+
 `test_jsonspans` runs against the actual locale files in the repo, because the
 bug it guards against is a property of those specific files.
 

@@ -9,6 +9,24 @@ import { Chip, EditedPill, STATUS_STRIPE, StatusPill } from './bits'
 
 const ROW_ESTIMATE = 86
 
+/** One entry per file, so two call sites in the same file read as one place. */
+function groupUsages(usages: Usage[]) {
+  const byPath = new Map<string, { path: string; area: string; hits: number; lines: number[] }>()
+  for (const u of usages) {
+    const existing = byPath.get(u.path)
+    if (existing) {
+      existing.hits += 1
+      existing.lines.push(u.line)
+    } else {
+      byPath.set(u.path, { path: u.path, area: u.area, hits: 1, lines: [u.line] })
+    }
+  }
+  return [...byPath.values()].map((g) => ({
+    ...g,
+    title: `${g.path}:${g.lines.join(", ")}`,
+  }))
+}
+
 interface Props {
   rows: ViewRow[]
   sourceLocale: string
@@ -93,7 +111,7 @@ export function Grid({
         <span>Key</span>
         <span>
           English · {sourceLocale}
-          {allowEnglish && <span className="text-accent normal-case"> · click to edit</span>}
+          {allowEnglish && <span className="text-accent normal-case"> · editable</span>}
         </span>
         <span>Français · {targetLocale}</span>
         <span>Signals</span>
@@ -241,7 +259,7 @@ function SourceCell({
 
 function gridTemplate(showUsage: boolean) {
   return showUsage
-    ? 'minmax(96px,7rem) minmax(180px,17rem) minmax(160px,1fr) minmax(220px,1.3fr) minmax(120px,11rem) minmax(110px,10rem)'
+    ? 'minmax(96px,7rem) minmax(170px,15rem) minmax(150px,1fr) minmax(210px,1.25fr) minmax(110px,9rem) minmax(150px,14rem)'
     : 'minmax(96px,7rem) minmax(180px,17rem) minmax(160px,1fr) minmax(220px,1.3fr) minmax(120px,12rem)'
 }
 
@@ -429,12 +447,17 @@ function RowView({
             </span>
           ) : (
             <>
-              {usages.slice(0, 2).map((u) => (
-                <span key={`${u.path}:${u.line}`} className="font-mono truncate" title={`${u.path}:${u.line}`}>
-                  {u.area}
-                </span>
-              ))}
-              {usages.length > 2 && <span className="opacity-70">+{usages.length - 2} more</span>}
+              {groupUsages(usages)
+                .slice(0, 2)
+                .map((g) => (
+                  <span key={g.path} className="font-mono truncate" title={g.title}>
+                    {g.area}
+                    {g.hits > 1 && <span className="opacity-60"> ×{g.hits}</span>}
+                  </span>
+                ))}
+              {groupUsages(usages).length > 2 && (
+                <span className="opacity-70">+{groupUsages(usages).length - 2} more</span>
+              )}
             </>
           )}
         </div>

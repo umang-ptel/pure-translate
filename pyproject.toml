@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["httpx>=0.27"]
+dev = ["httpx>=0.27", "playwright>=1.45"]   # playwright only for tests/screenshots.py
 
 [project.scripts]
 pure-translate = "pure_translate.__main__:main"
